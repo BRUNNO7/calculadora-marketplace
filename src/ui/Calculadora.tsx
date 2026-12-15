@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
-import { CANAIS, NOME_CANAL, calcular, calcularReverso, entradaInicial } from '../engine/calculo';
+import { CANAIS, NOME_CANAL, calcular, calcularReverso, entradaInicial, premiumDe } from '../engine/calculo';
 import type { Alvo, CanalId, Config, Entrada } from '../engine/types';
 import { CampoNumero, CampoSelecao, Segmentos } from './campos';
 import { Cupom, Legenda, LinhaMeta, LinhaPreco } from './Resultados';
@@ -30,8 +30,7 @@ export function Calculadora({ config, irParaTarifas }: { config: Config; irParaT
     ...entrada,
     categoriaId: categoriaValida ? entrada.categoriaId : (config.ml.categorias[0]?.id ?? ''),
     faixaPesoId: pesoValido ? entrada.faixaPesoId : (config.ml.faixasPeso[0]?.id ?? ''),
-    comissaoOutraClassicoPct: outraComissao ? (entrada.comissaoOutraClassicoPct ?? 0) : undefined,
-    comissaoOutraPremiumPct: outraComissao ? (entrada.comissaoOutraPremiumPct ?? 0) : undefined,
+    comissaoOutraPct: outraComissao ? (entrada.comissaoOutraPct ?? 0) : undefined,
   };
   const temCusto = e.custoProduto > 0;
 
@@ -81,7 +80,7 @@ export function Calculadora({ config, irParaTarifas }: { config: Config; irParaT
 
   const opcoesCategoria = config.ml.categorias.map((c) => ({
     valor: c.id,
-    rotulo: `${c.nome} · ${fmtPct(c.classicoPct)} / ${fmtPct(c.premiumPct)}`,
+    rotulo: `${c.nome} · ${fmtPct(c.classicoPct)} / ${fmtPct(premiumDe(c.classicoPct, config))}`,
   }));
 
   const usarComissaoDigitada = (sim: boolean) => {
@@ -91,8 +90,7 @@ export function Calculadora({ config, irParaTarifas }: { config: Config; irParaT
       const cat = config.ml.categorias.find((c) => c.id === e.categoriaId) ?? config.ml.categorias[0];
       setEntrada((x) => ({
         ...x,
-        comissaoOutraClassicoPct: x.comissaoOutraClassicoPct ?? cat?.classicoPct,
-        comissaoOutraPremiumPct: x.comissaoOutraPremiumPct ?? cat?.premiumPct,
+        comissaoOutraPct: x.comissaoOutraPct ?? cat?.classicoPct,
       }));
     }
   };
@@ -200,15 +198,16 @@ export function Calculadora({ config, irParaTarifas }: { config: Config; irParaT
                 <CampoNumero
                   rotulo="Clássico"
                   sufixo="%"
-                  valor={entrada.comissaoOutraClassicoPct}
-                  aoMudar={(v) => setEntrada((x) => ({ ...x, comissaoOutraClassicoPct: v }))}
+                  valor={entrada.comissaoOutraPct}
+                  aoMudar={(v) => setEntrada((x) => ({ ...x, comissaoOutraPct: v }))}
                 />
-                <CampoNumero
-                  rotulo="Premium"
-                  sufixo="%"
-                  valor={entrada.comissaoOutraPremiumPct}
-                  aoMudar={(v) => setEntrada((x) => ({ ...x, comissaoOutraPremiumPct: v }))}
-                />
+                <div className="campo">
+                  <span className="campo__rotulo">Premium</span>
+                  <div className="campo__caixa campo__caixa--calculado" aria-live="polite">
+                    <span className="campo__calculado">{fmtPct(premiumDe(e.comissaoOutraPct ?? 0, config))}</span>
+                  </div>
+                  <div className="campo__dica">Clássico + {fmtPct(config.ml.diferencaPremiumPct)}</div>
+                </div>
               </div>
             ) : (
               <CampoSelecao

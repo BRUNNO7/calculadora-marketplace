@@ -69,9 +69,18 @@ describe('Mercado Livre, Mercado Envios', () => {
     expect(custo(calcular('ml-classico', 100, e, cfg()), 'envio')).toBeCloseTo(14.95);
   });
 
-  it('comissão "outra" substitui a categoria', () => {
-    const r = calcular('ml-classico', 100, entrada({ comissaoOutraClassicoPct: 11.5 }), cfg());
-    expect(custo(r, 'comissao')).toBeCloseTo(11.5);
+  it('comissão digitada substitui a categoria e o Premium soma 5 pontos', () => {
+    const e = entrada({ comissaoOutraPct: 11.5 });
+    expect(custo(calcular('ml-classico', 100, e, cfg()), 'comissao')).toBeCloseTo(11.5);
+    expect(custo(calcular('ml-premium', 100, e, cfg()), 'comissao')).toBeCloseTo(16.5);
+  });
+
+  it('Premium acompanha a diferença configurada', () => {
+    const c = cfg((c) => {
+      c.ml.categorias[0].classicoPct = 13;
+      c.ml.diferencaPremiumPct = 6;
+    });
+    expect(custo(calcular('ml-premium', 100, entrada(), c), 'comissao')).toBeCloseTo(19);
   });
 });
 

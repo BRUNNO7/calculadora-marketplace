@@ -28,14 +28,21 @@ export function indiceFaixa(mins: number[], preco: number): number {
 
 const arred2 = (v: number) => Math.round(v * 100) / 100;
 
+/** Comissão do Premium: sempre a do Clássico mais a diferença configurada. */
+export function premiumDe(classicoPct: number, config: Config): number {
+  return classicoPct + config.ml.diferencaPremiumPct;
+}
+
 function comissaoMlPct(canal: CanalId, entrada: Entrada, config: Config): number {
-  const premium = canal === 'ml-premium';
-  const outra = premium ? entrada.comissaoOutraPremiumPct : entrada.comissaoOutraClassicoPct;
-  if (outra !== undefined && Number.isFinite(outra)) return outra;
-  const cat =
-    config.ml.categorias.find((c) => c.id === entrada.categoriaId) ?? config.ml.categorias[0];
-  if (!cat) return 0;
-  return premium ? cat.premiumPct : cat.classicoPct;
+  const outra = entrada.comissaoOutraPct;
+  let classico: number;
+  if (outra !== undefined && Number.isFinite(outra)) classico = outra;
+  else {
+    const cat =
+      config.ml.categorias.find((c) => c.id === entrada.categoriaId) ?? config.ml.categorias[0];
+    classico = cat ? cat.classicoPct : 0;
+  }
+  return canal === 'ml-premium' ? premiumDe(classico, config) : classico;
 }
 
 /** Custo de envio do ML (Mercado Envios) pela tabela, já com reputação e limite da primeira faixa. */

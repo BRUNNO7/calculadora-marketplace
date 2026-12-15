@@ -2,9 +2,10 @@ import { useRef, useState } from 'react';
 import { Copy, Download, Plus, Trash2, Upload } from 'lucide-react';
 import { ErroConfig, hojeISO, lerConfig } from '../engine/armazenamento';
 import { criarConfigPadrao } from '../engine/config-padrao';
+import { premiumDe } from '../engine/calculo';
 import type { Config } from '../engine/types';
 import { CampoNumero, CampoSelecao, Segmentos } from './campos';
-import { dataBR, fmtNum } from './formato';
+import { dataBR, fmtNum, fmtPct } from './formato';
 
 const ICONE = { size: 16, strokeWidth: 1.5, 'aria-hidden': true } as const;
 
@@ -128,7 +129,10 @@ export function Tarifas({ config, aoMudar }: { config: Config; aoMudar: (c: Conf
 
       <section className="painel">
         <h2>Mercado Livre · categorias</h2>
-        <p className="texto-sec">Comissão por categoria. Veja a sua no anúncio ou na central de vendedores</p>
+        <p className="texto-sec">
+          Comissão do Clássico por categoria. Veja a sua no anúncio ou na central de vendedores. O Premium é
+          calculado somando a diferença abaixo
+        </p>
         <div className="tabela-rolagem">
           <table className="tabela">
             <thead>
@@ -167,14 +171,7 @@ export function Tarifas({ config, aoMudar }: { config: Config; aoMudar: (c: Conf
                     />
                   </td>
                   <td>
-                    <CampoNumero
-                      rotulo={`${cat.nome} Premium`}
-                      rotuloOculto
-                      compacto
-                      sufixo="%"
-                      valor={cat.premiumPct}
-                      aoMudar={(v) => editar((c) => (c.ml.categorias[i].premiumPct = v ?? 0))}
-                    />
+                    <span className="tabela__calculado">{fmtPct(premiumDe(cat.classicoPct, config))}</span>
                   </td>
                   <td>
                     <button
@@ -201,7 +198,6 @@ export function Tarifas({ config, aoMudar }: { config: Config; aoMudar: (c: Conf
                 id: `cat-${Date.now().toString(36)}`,
                 nome: 'Nova categoria',
                 classicoPct: 12,
-                premiumPct: 17,
               }),
             )
           }
@@ -209,6 +205,15 @@ export function Tarifas({ config, aoMudar }: { config: Config; aoMudar: (c: Conf
           <Plus {...ICONE} />
           Adicionar categoria
         </button>
+        <div className="grade">
+          <CampoNumero
+            rotulo="Premium = Clássico +"
+            sufixo="pontos"
+            valor={config.ml.diferencaPremiumPct}
+            aoMudar={(v) => editar((c) => (c.ml.diferencaPremiumPct = v ?? 0))}
+            dica="Ex.: 12% no Clássico vira 17% no Premium"
+          />
+        </div>
       </section>
 
       <section className="painel">

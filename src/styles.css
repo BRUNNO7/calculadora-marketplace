@@ -428,6 +428,25 @@ button {
   color: var(--text);
 }
 
+.campo__caixa--calculado {
+  justify-content: flex-end;
+  background: transparent;
+  border-style: dashed;
+}
+
+.campo__calculado,
+.tabela__calculado {
+  font: 400 15px/20px var(--mono);
+  color: var(--text-2);
+}
+
+.tabela__calculado {
+  display: block;
+  padding-right: 8px;
+  text-align: right;
+  font-size: 14px;
+}
+
 .campo__dica {
   font-size: 12px;
   line-height: 16px;

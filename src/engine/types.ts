@@ -16,7 +16,6 @@ export interface CategoriaML {
   id: string;
   nome: string;
   classicoPct: number;
-  premiumPct: number;
 }
 
 export interface FaixaPesoML {
@@ -29,6 +28,8 @@ export interface FaixaPesoML {
 
 export interface ConfigML {
   categorias: CategoriaML[];
+  /** Premium = Clássico + esta diferença, em pontos percentuais. */
+  diferencaPremiumPct: number;
   modalidade: ModalidadeML;
   reputacao: Reputacao;
   multiplicadorReputacao: Record<Reputacao, number>;
@@ -81,9 +82,8 @@ export interface Entrada {
   adsMlPct: number;
   adsShopeePct: number;
   categoriaId: string;
-  /** Substitui a comissão da categoria, quando preenchido. */
-  comissaoOutraClassicoPct?: number;
-  comissaoOutraPremiumPct?: number;
+  /** Comissão do Clássico digitada à mão; substitui a da categoria. O Premium soma a diferença. */
+  comissaoOutraPct?: number;
   faixaPesoId: string;
   /**
    * Mercado Envios: custo de envio exato informado à mão (vale só no cálculo preço → lucro).

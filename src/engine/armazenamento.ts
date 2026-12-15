@@ -31,7 +31,7 @@ export function lerConfig(json: unknown): Config {
   const c = mesclar(criarConfigPadrao(), json);
   const numeros = (xs: unknown[]) => xs.every((x) => typeof x === 'number' && Number.isFinite(x));
   const okCategorias = c.ml.categorias.every(
-    (k) => ehObjeto(k) && typeof k.id === 'string' && typeof k.nome === 'string' && numeros([k.classicoPct, k.premiumPct]),
+    (k) => ehObjeto(k) && typeof k.id === 'string' && typeof k.nome === 'string' && numeros([k.classicoPct]),
   );
   const okPesos = c.ml.faixasPeso.every(
     (p) => ehObjeto(p) && typeof p.id === 'string' && Array.isArray(p.custos) && numeros(p.custos),

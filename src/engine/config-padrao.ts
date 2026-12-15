@@ -55,7 +55,8 @@ export function criarConfigPadrao(): Config {
     versao: 1,
     conferidoEm: '2026-12-15',
     ml: {
-      categorias: [{ id: 'padrao', nome: 'Padrão', classicoPct: 12, premiumPct: 17 }],
+      categorias: [{ id: 'padrao', nome: 'Padrão', classicoPct: 12 }],
+      diferencaPremiumPct: 5,
       modalidade: 'mercado-envios',
       reputacao: 'verde',
       // estimativa: amarela ~15% e laranja/vermelha ~45% acima da verde

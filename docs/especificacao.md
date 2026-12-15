@@ -34,7 +34,7 @@ Tabela embutida e editável na tela **Tarifas**, salva no `localStorage` do nave
 
 ### Mercado Livre
 
-- **Comissão**: por categoria cadastrada pelo usuário (nome + % Clássico + % Premium). Vem só "Padrão" 12% / 17%. Na calculadora também dá para digitar "outra comissão".
+- **Comissão**: por categoria cadastrada pelo usuário (nome + % Clássico). O **Premium é sempre o Clássico + 5 pontos** (12% → 17%), diferença configurável em Tarifas. Vem só "Padrão" 12% / 17%. Na calculadora dá para escolher "Digitar %" e informar só o Clássico.
 - **Mercado Envios** (Coleta, Agência, Full; padrão): custo de envio por **faixa de peso × faixa de preço** (R$0 / 19 / 49 / 79 / 100 / 120 / 150 / 200), multiplicado pela reputação (verde 1×, amarela 1,15×, laranja/vermelha 1,45×, estimativas). Na primeira faixa, o envio fica limitado a 50% do preço. Só a linha até 0,3 kg é confirmada; as demais aparecem como "estimativa" até serem conferidas.
 - **Envio exato manual** (opcional): substitui a tabela só no cálculo preço → lucro, porque no reverso o envio muda com a faixa de preço.
 - **Flex**: tarifa fixa por unidade abaixo de R$79 (R$6,25 / 6,65 / 7,75) mais o custo da entrega própria informado.
