@@ -536,6 +536,11 @@ button {
   transform: scale(0.98);
 }
 
+.botao--perigo {
+  color: var(--neg);
+  border-color: color-mix(in srgb, var(--neg) 40%, transparent);
+}
+
 .botao-texto {
   display: inline-flex;
   align-items: center;

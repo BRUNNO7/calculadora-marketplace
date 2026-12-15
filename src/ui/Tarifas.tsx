@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Download, Plus, Trash2, Upload } from 'lucide-react';
+import { Copy, Download, Plus, Trash2, Upload } from 'lucide-react';
 import { ErroConfig, hojeISO, lerConfig } from '../engine/armazenamento';
 import { criarConfigPadrao } from '../engine/config-padrao';
 import type { Config } from '../engine/types';
@@ -10,6 +10,7 @@ const ICONE = { size: 16, strokeWidth: 1.5, 'aria-hidden': true } as const;
 
 export function Tarifas({ config, aoMudar }: { config: Config; aoMudar: (c: Config) => void }) {
   const [msg, setMsg] = useState<string | null>(null);
+  const [confirmarRestauro, setConfirmarRestauro] = useState(false);
   const arquivo = useRef<HTMLInputElement>(null);
 
   const editar = (f: (c: Config) => void) => {
@@ -25,6 +26,15 @@ export function Tarifas({ config, aoMudar }: { config: Config; aoMudar: (c: Conf
     a.download = `tarifas-${hojeISO()}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
+  };
+
+  const copiar = async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(config, null, 2));
+      setMsg('Tarifas copiadas. Cole num arquivo .json para guardar');
+    } catch {
+      setMsg('O navegador não deixou copiar');
+    }
   };
 
   const importar = async (file: File) => {
@@ -397,7 +407,7 @@ export function Tarifas({ config, aoMudar }: { config: Config; aoMudar: (c: Conf
       <section className="painel">
         <h2>Backup</h2>
         <p className="texto-sec">
-          As tarifas ficam salvas neste navegador. Exporte para guardar ou levar para outro aparelho
+          As tarifas ficam salvas neste navegador. Exporte ou copie para guardar ou levar para outro aparelho
         </p>
         <div className="acoes">
           <button type="button" className="botao" onClick={exportar}>
@@ -408,18 +418,36 @@ export function Tarifas({ config, aoMudar }: { config: Config; aoMudar: (c: Conf
             <Upload {...ICONE} />
             Importar
           </button>
-          <button
-            type="button"
-            className="botao-texto botao-texto--perigo"
-            onClick={() => {
-              if (confirm('Voltar todas as tarifas para o padrão? Suas edições serão perdidas')) {
-                aoMudar(criarConfigPadrao());
-                setMsg('Tarifas restauradas para o padrão');
-              }
-            }}
-          >
-            Restaurar padrão
+          <button type="button" className="botao-texto" onClick={() => void copiar()}>
+            <Copy {...ICONE} />
+            Copiar
           </button>
+          {confirmarRestauro ? (
+            <>
+              <button
+                type="button"
+                className="botao botao--perigo"
+                onClick={() => {
+                  aoMudar(criarConfigPadrao());
+                  setConfirmarRestauro(false);
+                  setMsg('Tarifas restauradas para o padrão');
+                }}
+              >
+                Confirmar: apagar minhas edições
+              </button>
+              <button type="button" className="botao-texto" onClick={() => setConfirmarRestauro(false)}>
+                Cancelar
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              className="botao-texto botao-texto--perigo"
+              onClick={() => setConfirmarRestauro(true)}
+            >
+              Restaurar padrão
+            </button>
+          )}
           <input
             ref={arquivo}
             type="file"
