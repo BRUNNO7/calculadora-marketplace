@@ -7,7 +7,6 @@ import { Cupom, Legenda, LinhaMeta, LinhaPreco } from './Resultados';
 import { fmtPct } from './formato';
 
 type Modo = 'preco' | 'meta';
-const OUTRA = '__outra__';
 
 const NOME_PERFIL = { cnpj: 'CNPJ', cpf: 'CPF', 'cpf-450': 'CPF acima de 450 pedidos' } as const;
 const NOME_REPUTACAO = { verde: 'verde', amarela: 'amarela', vermelha: 'laranja ou vermelha' } as const;
@@ -80,13 +79,23 @@ export function Calculadora({ config, irParaTarifas }: { config: Config; irParaT
         ? 'Na meta o envio vem da tabela, porque muda com a faixa de preço'
         : undefined;
 
-  const opcoesCategoria = [
-    ...config.ml.categorias.map((c) => ({
-      valor: c.id,
-      rotulo: `${c.nome} · ${fmtPct(c.classicoPct)} / ${fmtPct(c.premiumPct)}`,
-    })),
-    { valor: OUTRA, rotulo: 'Outra comissão' },
-  ];
+  const opcoesCategoria = config.ml.categorias.map((c) => ({
+    valor: c.id,
+    rotulo: `${c.nome} · ${fmtPct(c.classicoPct)} / ${fmtPct(c.premiumPct)}`,
+  }));
+
+  const usarComissaoDigitada = (sim: boolean) => {
+    setOutraComissao(sim);
+    if (sim) {
+      // parte dos valores da categoria atual, para só ajustar
+      const cat = config.ml.categorias.find((c) => c.id === e.categoriaId) ?? config.ml.categorias[0];
+      setEntrada((x) => ({
+        ...x,
+        comissaoOutraClassicoPct: x.comissaoOutraClassicoPct ?? cat?.classicoPct,
+        comissaoOutraPremiumPct: x.comissaoOutraPremiumPct ?? cat?.premiumPct,
+      }));
+    }
+  };
 
   const limpar = () => {
     setEntrada(entradaInicial(config));
@@ -174,19 +183,19 @@ export function Calculadora({ config, irParaTarifas }: { config: Config; irParaT
             </button>
           </div>
           <div className="grade">
-            <CampoSelecao
-              rotulo="Categoria"
-              valor={outraComissao ? OUTRA : e.categoriaId}
-              opcoes={opcoesCategoria}
-              aoMudar={(v) => {
-                if (v === OUTRA) setOutraComissao(true);
-                else {
-                  setOutraComissao(false);
-                  muda('categoriaId')(v);
-                }
-              }}
-            />
-            {outraComissao && (
+            <div className="campo">
+              <span className="campo__rotulo">Comissão</span>
+              <Segmentos
+                rotulo="Comissão do Mercado Livre"
+                valor={outraComissao ? 'digitada' : 'categoria'}
+                aoMudar={(v) => usarComissaoDigitada(v === 'digitada')}
+                opcoes={[
+                  { valor: 'categoria', rotulo: 'Pela categoria' },
+                  { valor: 'digitada', rotulo: 'Digitar %' },
+                ]}
+              />
+            </div>
+            {outraComissao ? (
               <div className="grade grade--par">
                 <CampoNumero
                   rotulo="Clássico"
@@ -201,6 +210,13 @@ export function Calculadora({ config, irParaTarifas }: { config: Config; irParaT
                   aoMudar={(v) => setEntrada((x) => ({ ...x, comissaoOutraPremiumPct: v }))}
                 />
               </div>
+            ) : (
+              <CampoSelecao
+                rotulo="Categoria"
+                valor={e.categoriaId}
+                opcoes={opcoesCategoria}
+                aoMudar={muda('categoriaId')}
+              />
             )}
             {flex ? (
               <CampoNumero
