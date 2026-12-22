@@ -736,6 +736,11 @@ button {
   color: var(--muted);
 }
 
+.canal__recebe {
+  font-weight: 500;
+  color: var(--text);
+}
+
 .canal__meta {
   display: flex;
   flex-wrap: wrap;
@@ -911,6 +916,13 @@ button {
 
 .cupom__linha--total .cupom__pontos {
   transform: translateY(-6px);
+}
+
+.cupom__nota {
+  text-align: right;
+  color: var(--papel-2);
+  font-size: 12px;
+  line-height: 16px;
 }
 
 .cupom__rodape {

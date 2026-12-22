@@ -15,6 +15,7 @@ Decisões tomadas em 15/12/2026, antes da primeira versão.
 ## Cálculos
 
 1. **Preço → lucro**: lucro em R$, margem líquida (lucro ÷ preço) em destaque e markup (lucro ÷ (produto + embalagem)).
+   - **Você recebe**: o repasse do marketplace, preço − comissão − taxa por item − envio cobrado por ele. Seus custos (produto, embalagem, imposto, anúncios, devoluções, entrega própria no Flex) saem depois, e o que sobra é o lucro. O cupom mostra as duas etapas.
 2. **Reverso**: custo + alvo (margem % ou lucro R$) → por canal:
    - **preço mínimo**: lucro zero, exato;
    - **preço ideal**: menor preço que atinge o alvo, arredondado **para cima** até o final escolhido (padrão ,90; ,99 ou sem arredondar). O valor exato aparece ao lado.

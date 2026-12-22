@@ -1,5 +1,6 @@
 import type {
   Alvo,
+  ChaveCusto,
   Arredondamento,
   CanalId,
   Config,
@@ -18,6 +19,9 @@ export const NOME_CANAL: Record<CanalId, string> = {
 };
 
 const EPS = 1e-9;
+
+/** Custos descontados pelo próprio marketplace antes do repasse. */
+export const CHAVES_MARKETPLACE: ChaveCusto[] = ['comissao', 'taxaFixa', 'envio'];
 
 /** Índice da faixa cujo `min` é o maior que ainda é ≤ preço. */
 export function indiceFaixa(mins: number[], preco: number): number {
@@ -103,7 +107,7 @@ export function calcular(
       const fixa = tf.length ? tf[indiceFaixa(tf.map((t) => t.min), p)].valor : 0;
       if (fixa) add({ chave: 'taxaFixa', rotulo: 'Tarifa fixa', valor: fixa });
       if (entrada.freteManual)
-        add({ chave: 'envio', rotulo: 'Entrega própria', valor: entrada.freteManual });
+        add({ chave: 'entrega', rotulo: 'Entrega própria', valor: entrada.freteManual });
     } else {
       const manual = opcoes.usarFreteManual && entrada.freteManual !== undefined;
       add({
@@ -134,7 +138,7 @@ export function calcular(
 
   const totalCustos = custos.reduce((s, c) => s + c.valor, 0);
   const totalMarketplace = custos
-    .filter((c) => c.chave === 'comissao' || c.chave === 'taxaFixa' || (c.chave === 'envio' && canal !== 'shopee'))
+    .filter((c) => CHAVES_MARKETPLACE.includes(c.chave))
     .reduce((s, c) => s + c.valor, 0);
   const lucro = p - totalCustos;
   const base = entrada.custoProduto + entrada.embalagem;
@@ -144,6 +148,7 @@ export function calcular(
     custos,
     totalCustos,
     totalMarketplace,
+    recebido: p - totalMarketplace,
     lucro,
     margemPct: p > 0 ? (lucro / p) * 100 : 0,
     markupPct: base > 0 ? (lucro / base) * 100 : null,

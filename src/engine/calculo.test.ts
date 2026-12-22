@@ -92,7 +92,9 @@ describe('Mercado Livre, Flex', () => {
   });
   it('soma a entrega própria nos dois modos', () => {
     const r = calcular('ml-classico', 100, entrada({ freteManual: 8 }), flex());
-    expect(custo(r, 'envio')).toBe(8);
+    expect(custo(r, 'entrega')).toBe(8);
+    // a entrega é paga por você, não descontada pelo ML
+    expect(r.recebido).toBeCloseTo(100 - 12);
   });
 });
 
@@ -111,6 +113,18 @@ describe('Shopee', () => {
   it('CPF acima de 450 pedidos soma R$3', () => {
     const c = cfg((c) => (c.shopee.perfil = 'cpf-450'));
     expect(custo(calcular('shopee', 50, entrada(), c), 'taxaFixa')).toBeCloseTo(7.5);
+  });
+});
+
+describe('valor recebido do marketplace', () => {
+  it('ML: preço menos comissão e envio', () => {
+    const r = calcular('ml-classico', 100, entrada({ impostoPct: 6 }), cfg());
+    expect(r.recebido).toBeCloseTo(100 - 12 - 14.95);
+    expect(r.recebido - r.lucro).toBeCloseTo(30 + 6);
+  });
+  it('Shopee: preço menos comissão e taxa por item', () => {
+    const r = calcular('shopee', 50, entrada(), cfg());
+    expect(r.recebido).toBeCloseTo(50 - 10 - 4.5);
   });
 });
 

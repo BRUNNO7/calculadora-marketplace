@@ -106,6 +106,7 @@ export type ChaveCusto =
   | 'comissao'
   | 'taxaFixa'
   | 'envio'
+  | 'entrega'
   | 'imposto'
   | 'ads'
   | 'devolucao';
@@ -117,6 +118,8 @@ export interface Resultado {
   totalCustos: number;
   /** Quanto o marketplace retém (comissão, taxa fixa e envio). */
   totalMarketplace: number;
+  /** O que o marketplace repassa: preço − comissão − taxa fixa − envio cobrado por ele. */
+  recebido: number;
   lucro: number;
   /** lucro ÷ preço, em pontos percentuais */
   margemPct: number;

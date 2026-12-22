@@ -1,10 +1,10 @@
 import type { CanalId, ChaveCusto, Resultado, ResultadoReverso } from '../engine/types';
-import { NOME_CANAL } from '../engine/calculo';
+import { CHAVES_MARKETPLACE, NOME_CANAL } from '../engine/calculo';
 import { fmtBRL, fmtNum, fmtPct } from './formato';
 
 /** Grupos da barra "para onde vai cada real". A ordem é a ordem visual. */
 const GRUPOS: { id: string; rotulo: string; chaves: ChaveCusto[] }[] = [
-  { id: 'produto', rotulo: 'Produto', chaves: ['produto', 'embalagem', 'custoFixo'] },
+  { id: 'produto', rotulo: 'Produto e operação', chaves: ['produto', 'embalagem', 'custoFixo', 'entrega'] },
   { id: 'marketplace', rotulo: 'Marketplace', chaves: ['comissao', 'taxaFixa', 'envio'] },
   { id: 'imposto', rotulo: 'Imposto', chaves: ['imposto'] },
   { id: 'ads', rotulo: 'Anúncios', chaves: ['ads'] },
@@ -82,8 +82,13 @@ export function LinhaPreco({ r, ...p }: LinhaCanalProps & { r: Resultado }) {
         <span className={`canal__valor${negativo ? ' negativo' : ''}`}>{fmtBRL(r.lucro)}</span>
       </span>
       <span className="canal__meta">
-        <span>Marketplace fica com {fmtBRL(r.totalMarketplace)}</span>
-        <span className={negativo ? 'negativo' : undefined}>margem {fmtPct(r.margemPct)}</span>
+        <span>
+          Você recebe <strong className="canal__recebe">{fmtBRL(r.recebido)}</strong> · {quemRetem(p.canal)} fica
+          com {fmtBRL(r.totalMarketplace)}
+        </span>
+        <span className={negativo ? 'negativo' : undefined}>
+          {negativo ? 'prejuízo' : 'lucro'} · margem {fmtPct(r.margemPct)}
+        </span>
       </span>
       <BarraDoReal r={r} />
     </button>
@@ -121,7 +126,8 @@ export function LinhaMeta({ rr, ...p }: LinhaCanalProps & { rr: ResultadoReverso
       </span>
       <span className="canal__meta">
         <span>
-          Mínimo {rr.precoMinimo !== null ? fmtBRL(rr.precoMinimo) : '—'}
+          Você recebe <strong className="canal__recebe">{fmtBRL(r.recebido)}</strong> · mínimo{' '}
+          {rr.precoMinimo !== null ? fmtBRL(rr.precoMinimo) : '—'}
           {rr.precoIdeal !== rr.precoIdealExato && <> · exato {fmtBRL(rr.precoIdealExato)}</>}
         </span>
         <span>
@@ -133,9 +139,20 @@ export function LinhaMeta({ rr, ...p }: LinhaCanalProps & { rr: ResultadoReverso
   );
 }
 
+const quemRetem = (c: CanalId) => (c === 'shopee' ? 'Shopee' : 'ML');
+
 /** Assinatura: o detalhamento como um cupom fiscal. */
 export function Cupom({ r, observacao }: { r: Resultado; observacao?: string }) {
   const negativo = r.lucro < 0;
+  const taxas = r.custos.filter((c) => CHAVES_MARKETPLACE.includes(c.chave));
+  const seus = r.custos.filter((c) => !CHAVES_MARKETPLACE.includes(c.chave));
+  const linhaCusto = (c: Resultado['custos'][number], i: number) => (
+    <Linha
+      key={`${c.chave}-${i}`}
+      rotulo={c.detalhe ? `${c.rotulo} ${c.detalhe}` : c.rotulo}
+      valor={`−${fmtNum(c.valor)}`}
+    />
+  );
   return (
     <section className="cupom" aria-label={`Detalhamento ${NOME_CANAL[r.canal]}`}>
       <div className="cupom__papel">
@@ -144,13 +161,12 @@ export function Cupom({ r, observacao }: { r: Resultado; observacao?: string }) 
         <hr className="cupom__corte" />
         <Linha rotulo="Preço de venda" valor={fmtNum(r.preco)} forte />
         <hr className="cupom__corte" />
-        {r.custos.map((c, i) => (
-          <Linha
-            key={`${c.chave}-${i}`}
-            rotulo={c.detalhe ? `${c.rotulo} ${c.detalhe}` : c.rotulo}
-            valor={`−${fmtNum(c.valor)}`}
-          />
-        ))}
+        {taxas.map(linhaCusto)}
+        <hr className="cupom__corte" />
+        <Linha rotulo="Você recebe" valor={fmtNum(r.recebido)} forte />
+        <p className="cupom__nota">repasse {r.canal === 'shopee' ? 'da Shopee' : 'do ML'} já sem as taxas</p>
+        <hr className="cupom__corte" />
+        {seus.map(linhaCusto)}
         <hr className="cupom__corte" />
         <Linha rotulo={negativo ? 'Prejuízo' : 'Sobra'} valor={fmtNum(r.lucro)} forte negativo={negativo} total />
         <div className="cupom__rodape">
