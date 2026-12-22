@@ -70,25 +70,54 @@ interface LinhaCanalProps {
   melhor: boolean;
 }
 
+function Numeros({ itens }: { itens: { rotulo: string; valor: string; negativo?: boolean }[] }) {
+  return (
+    <span className={`canal__numeros canal__numeros--${itens.length}`}>
+      {itens.map((i) => (
+        <span key={i.rotulo} className="canal__numero">
+          <span className="canal__rotulo">{i.rotulo}</span>
+          <span className={`canal__valor${i.negativo ? ' negativo' : ''}`}>{i.valor}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** "ML desconta comissão 12% R$ 10,79 + envio R$ 12,95" */
+function Descontos({ r }: { r: Resultado }) {
+  const partes = r.custos
+    .filter((c) => CHAVES_MARKETPLACE.includes(c.chave))
+    .map((c) => `${c.rotulo.toLowerCase()}${c.chave === 'comissao' && c.detalhe ? ` ${c.detalhe}` : ''} ${fmtBRL(c.valor)}`);
+  return (
+    <span>
+      {quemRetem(r.canal)} desconta {partes.join(' + ')}
+    </span>
+  );
+}
+
+function Cabeca({ canal, marca }: { canal: CanalId; marca?: string }) {
+  return (
+    <span className="canal__nome">
+      {NOME_CANAL[canal]}
+      {marca && <span className="canal__marca">{marca}</span>}
+    </span>
+  );
+}
+
 export function LinhaPreco({ r, ...p }: LinhaCanalProps & { r: Resultado }) {
   const negativo = r.lucro < 0;
   return (
     <button type="button" className="canal" aria-pressed={p.selecionado} onClick={p.aoSelecionar}>
-      <span className="canal__topo">
-        <span className="canal__nome">
-          {NOME_CANAL[p.canal]}
-          {p.melhor && <span className="canal__marca">{r.lucro < 0 ? 'menor prejuízo' : 'maior lucro'}</span>}
-        </span>
-        <span className={`canal__valor${negativo ? ' negativo' : ''}`}>{fmtBRL(r.lucro)}</span>
-      </span>
+      <Cabeca canal={p.canal} marca={p.melhor ? (negativo ? 'menor prejuízo' : 'maior lucro') : undefined} />
+      <Numeros
+        itens={[
+          { rotulo: 'Você recebe da plataforma', valor: fmtBRL(r.recebido) },
+          { rotulo: negativo ? 'Prejuízo' : 'Lucro', valor: fmtBRL(r.lucro), negativo },
+        ]}
+      />
       <span className="canal__meta">
-        <span>
-          Você recebe <strong className="canal__recebe">{fmtBRL(r.recebido)}</strong> · {quemRetem(p.canal)} fica
-          com {fmtBRL(r.totalMarketplace)}
-        </span>
-        <span className={negativo ? 'negativo' : undefined}>
-          {negativo ? 'prejuízo' : 'lucro'} · margem {fmtPct(r.margemPct)}
-        </span>
+        <Descontos r={r} />
+        <span className={negativo ? 'negativo' : undefined}>margem {fmtPct(r.margemPct)}</span>
       </span>
       <BarraDoReal r={r} />
     </button>
@@ -117,21 +146,19 @@ export function LinhaMeta({ rr, ...p }: LinhaCanalProps & { rr: ResultadoReverso
   const r = rr.resultado;
   return (
     <button type="button" className="canal" aria-pressed={p.selecionado} onClick={p.aoSelecionar}>
-      <span className="canal__topo">
-        <span className="canal__nome">
-          {NOME_CANAL[p.canal]}
-          {p.melhor && <span className="canal__marca">menor preço</span>}
-        </span>
-        <span className="canal__valor">{fmtBRL(rr.precoIdeal)}</span>
-      </span>
+      <Cabeca canal={p.canal} marca={p.melhor ? 'menor preço' : undefined} />
+      <Numeros
+        itens={[
+          { rotulo: 'Vender por', valor: fmtBRL(rr.precoIdeal) },
+          { rotulo: 'Você recebe', valor: fmtBRL(r.recebido) },
+          { rotulo: 'Lucro', valor: fmtBRL(r.lucro) },
+        ]}
+      />
       <span className="canal__meta">
+        <Descontos r={r} />
         <span>
-          Você recebe <strong className="canal__recebe">{fmtBRL(r.recebido)}</strong> · mínimo{' '}
-          {rr.precoMinimo !== null ? fmtBRL(rr.precoMinimo) : '—'}
+          margem {fmtPct(r.margemPct)} · mínimo {rr.precoMinimo !== null ? fmtBRL(rr.precoMinimo) : '—'}
           {rr.precoIdeal !== rr.precoIdealExato && <> · exato {fmtBRL(rr.precoIdealExato)}</>}
-        </span>
-        <span>
-          lucro {fmtBRL(r.lucro)} · {fmtPct(r.margemPct)}
         </span>
       </span>
       <BarraDoReal r={r} />

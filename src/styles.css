@@ -723,11 +723,39 @@ button {
   color: var(--accent-ink);
 }
 
+.canal__numeros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.canal__numeros--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.canal__numero {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.canal__rotulo {
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--text-2);
+}
+
 .canal__valor {
   font-size: 28px;
   line-height: 32px;
   font-weight: 500;
   white-space: nowrap;
+}
+
+.canal__numeros--3 .canal__valor {
+  font-size: 24px;
+  line-height: 28px;
 }
 
 .canal__valor--mudo {
@@ -1053,6 +1081,16 @@ button {
   }
   .canal__valor {
     font-size: 24px;
+  }
+  .canal__numeros--3 {
+    gap: 8px;
+  }
+  .canal__numeros--3 .canal__valor {
+    font-size: 19px;
+    line-height: 24px;
+  }
+  .canal__numeros--3 .canal__rotulo {
+    font-size: 12px;
   }
 }
 
