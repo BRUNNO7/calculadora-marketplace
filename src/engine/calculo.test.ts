@@ -58,9 +58,11 @@ describe('Mercado Livre, Mercado Envios', () => {
     expect(envioTabelaML(18, entrada(), cfg())).toBeCloseTo(5.65);
   });
 
-  it('aplica o multiplicador de reputação', () => {
-    const c = cfg((c) => (c.ml.reputacao = 'amarela'));
-    expect(envioTabelaML(100, entrada(), c)).toBeCloseTo(14.95 * 1.15);
+  it('usa a tabela da reputação', () => {
+    expect(envioTabelaML(100, entrada(), cfg((c) => (c.ml.reputacao = 'amarela')))).toBeCloseTo(17.94);
+    expect(envioTabelaML(100, entrada(), cfg((c) => (c.ml.reputacao = 'vermelha')))).toBeCloseTo(29.9);
+    // abaixo de R$19 o limite de 50% do preço vale para todas
+    expect(envioTabelaML(14, entrada(), cfg((c) => (c.ml.reputacao = 'vermelha')))).toBeCloseTo(7);
   });
 
   it('frete manual substitui a tabela só quando pedido', () => {

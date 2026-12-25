@@ -9,6 +9,12 @@ import { dataBR, fmtNum, fmtPct } from './formato';
 
 const ICONE = { size: 16, strokeWidth: 1.5, 'aria-hidden': true } as const;
 
+const PAGINA_REPUTACAO = {
+  verde: { nome: 'MercadoLíder, reputação verde ou sem reputação', url: 'https://www.mercadolivre.com.br/ajuda/40538' },
+  amarela: { nome: 'reputação amarela', url: 'https://www.mercadolivre.com.br/ajuda/40545' },
+  vermelha: { nome: 'reputação laranja ou vermelha', url: 'https://www.mercadolivre.com.br/ajuda/40547' },
+} as const;
+
 export function Tarifas({ config, aoMudar }: { config: Config; aoMudar: (c: Config) => void }) {
   const [msg, setMsg] = useState<string | null>(null);
   const [confirmarRestauro, setConfirmarRestauro] = useState(false);
@@ -48,6 +54,7 @@ export function Tarifas({ config, aoMudar }: { config: Config; aoMudar: (c: Conf
   };
 
   const faixasEnvio = config.ml.faixasPrecoEnvio;
+  const rep = config.ml.reputacao;
   const rotuloFaixa = (lista: number[], i: number) =>
     i + 1 < lista.length ? `${fmtNum(lista[i])} a ${fmtNum(lista[i + 1] - 0.01)}` : `${fmtNum(lista[i])} ou mais`;
 
@@ -248,13 +255,14 @@ export function Tarifas({ config, aoMudar }: { config: Config; aoMudar: (c: Conf
 
         {config.ml.modalidade === 'mercado-envios' ? (
           <>
-            <h3>Custo de envio por peso e preço: MercadoLíder, reputação verde ou sem reputação</h3>
+            <h3>Custo de envio por peso e preço: {PAGINA_REPUTACAO[rep].nome}</h3>
             <p className="texto-sec">
               Produtos novos por Full, Coleta e Agência. Tabela oficial do Mercado Livre, conferida em 25/12/2026
               em{' '}
-              <a className="link" href="https://www.mercadolivre.com.br/ajuda/40538" target="_blank" rel="noreferrer">
-                mercadolivre.com.br/ajuda/40538
+              <a className="link" href={PAGINA_REPUTACAO[rep].url} target="_blank" rel="noreferrer">
+                {PAGINA_REPUTACAO[rep].url.replace('https://www.', '')}
               </a>
+              . Troque a reputação acima para ver e editar a tabela de cada cor
             </p>
             <div className="tabela-rolagem">
               <table className="tabela tabela--densa">
@@ -284,7 +292,7 @@ export function Tarifas({ config, aoMudar }: { config: Config; aoMudar: (c: Conf
                           </button>
                         )}
                       </th>
-                      {p.custos.map((v, ci) => (
+                      {p.custos[rep].map((v, ci) => (
                         <td key={ci}>
                           <CampoNumero
                             rotulo={`${p.rotulo}, ${rotuloFaixa(faixasEnvio, ci)}`}
@@ -292,7 +300,7 @@ export function Tarifas({ config, aoMudar }: { config: Config; aoMudar: (c: Conf
                             compacto
                             casas={2}
                             valor={v}
-                            aoMudar={(n) => editar((c) => (c.ml.faixasPeso[pi].custos[ci] = n ?? 0))}
+                            aoMudar={(n) => editar((c) => (c.ml.faixasPeso[pi].custos[rep][ci] = n ?? 0))}
                           />
                         </td>
                       ))}
@@ -302,20 +310,6 @@ export function Tarifas({ config, aoMudar }: { config: Config; aoMudar: (c: Conf
               </table>
             </div>
             <div className="grade">
-              <CampoNumero
-                rotulo="Reputação amarela"
-                sufixo="×"
-                valor={config.ml.multiplicadorReputacao.amarela}
-                aoMudar={(v) => editar((c) => (c.ml.multiplicadorReputacao.amarela = v ?? 1))}
-                dica="Multiplica a tabela verde; estimativa"
-              />
-              <CampoNumero
-                rotulo="Reputação laranja/vermelha"
-                sufixo="×"
-                valor={config.ml.multiplicadorReputacao.vermelha}
-                aoMudar={(v) => editar((c) => (c.ml.multiplicadorReputacao.vermelha = v ?? 1))}
-                dica="Multiplica a tabela verde; estimativa"
-              />
               <CampoNumero
                 rotulo="Limite do envio na primeira faixa"
                 sufixo="% do preço"

@@ -21,8 +21,8 @@ export interface CategoriaML {
 export interface FaixaPesoML {
   id: string;
   rotulo: string;
-  /** Custo de envio por faixa de preço (mesma ordem de `faixasPrecoEnvio`). */
-  custos: number[];
+  /** Custo de envio por reputação e faixa de preço (mesma ordem de `faixasPrecoEnvio`). */
+  custos: Record<Reputacao, number[]>;
   estimativa: boolean;
 }
 
@@ -32,7 +32,6 @@ export interface ConfigML {
   diferencaPremiumPct: number;
   modalidade: ModalidadeML;
   reputacao: Reputacao;
-  multiplicadorReputacao: Record<Reputacao, number>;
   /** Limites inferiores das faixas de preço da tabela de envio (Mercado Envios). */
   faixasPrecoEnvio: number[];
   /** Identifica a tabela de envio embutida de onde `faixasPeso` veio. */

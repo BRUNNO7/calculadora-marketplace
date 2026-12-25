@@ -55,7 +55,7 @@ export function envioTabelaML(preco: number, entrada: Entrada, config: Config): 
   const peso = ml.faixasPeso.find((p) => p.id === entrada.faixaPesoId) ?? ml.faixasPeso[0];
   if (!peso) return 0;
   const i = indiceFaixa(ml.faixasPrecoEnvio, preco);
-  const base = (peso.custos[i] ?? 0) * (ml.multiplicadorReputacao[ml.reputacao] ?? 1);
+  const base = peso.custos[ml.reputacao]?.[i] ?? 0;
   if (i === 0) return Math.min(base, (preco * ml.limiteEnvioPrimeiraFaixaPct) / 100);
   return base;
 }
@@ -172,7 +172,7 @@ function pontosDeQuebra(canal: CanalId, entrada: Entrada, config: Config): numbe
     // limite de % do preço na primeira faixa cria uma quebra em custo / pct
     const peso = ml.faixasPeso.find((p) => p.id === entrada.faixaPesoId) ?? ml.faixasPeso[0];
     if (peso && ml.limiteEnvioPrimeiraFaixaPct > 0) {
-      const base = (peso.custos[0] ?? 0) * (ml.multiplicadorReputacao[ml.reputacao] ?? 1);
+      const base = peso.custos[ml.reputacao]?.[0] ?? 0;
       pts.add((base * 100) / ml.limiteEnvioPrimeiraFaixaPct);
     }
   }

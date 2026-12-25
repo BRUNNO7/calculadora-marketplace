@@ -46,7 +46,14 @@ Fonte: https://www.mercadolivre.com.br/ajuda/40538, página "Custos dos Envios n
 
 Oferecer frete grátis rápido abaixo de R$ 79 é opcional. Quem oferece paga, de R$ 0 a R$ 78,99, o valor da coluna "R$ 79 a R$ 99,99" acima.
 
-Esta tabela substitui as estimativas por peso da seção 1.3 abaixo. O restante deste arquivo é a pesquisa original de 15/12/2026.
+### Reputação amarela e laranja/vermelha (oficiais)
+
+- Amarela: https://www.mercadolivre.com.br/ajuda/40545 ("até 40% de desconto nos seus custos por ter reputação amarela", já incluído).
+- Laranja ou vermelha: https://www.mercadolivre.com.br/ajuda/40547 (sem desconto).
+- Mesmas 30 faixas de peso e 8 faixas de preço da tabela verde. Comparadas linha a linha, as tabelas oficiais dão: amarela = verde × 1,14 abaixo de R$ 79 e × 1,20 a partir de R$ 79; laranja/vermelha = verde × 1,43 abaixo de R$ 79 e × 2,00 a partir de R$ 79. A calculadora guarda as três tabelas exatas, não os multiplicadores.
+- Exemplo, até 0,3 kg: amarela R$ 6,46 / 7,83 / 9,31 / 15,54 / 17,94 / 20,34 / 22,86 / 25,98; laranja/vermelha R$ 8,07 / 9,79 / 11,64 / 25,90 / 29,90 / 33,90 / 38,10 / 43,30.
+
+Estas tabelas substituem as estimativas por peso e por reputação da seção 1.3 abaixo. O restante deste arquivo é a pesquisa original de 15/12/2026.
 
 ---
 

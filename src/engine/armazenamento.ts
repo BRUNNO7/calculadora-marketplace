@@ -29,24 +29,29 @@ export function lerConfig(json: unknown): Config {
     throw new ErroConfig('Arquivo não é uma configuração desta calculadora');
   }
   const c = mesclar(criarConfigPadrao(), json);
+  // Tabela de envio salva de uma versão anterior (estimativas da 1ª versão, ou só a reputação verde):
+  // troca pela oficial antes de validar, porque o formato pode ser outro.
+  if (json.ml.versaoTabelaEnvio !== VERSAO_TABELA_ENVIO_ML) {
+    const padrao = criarConfigPadrao().ml;
+    c.ml.faixasPrecoEnvio = padrao.faixasPrecoEnvio;
+    c.ml.faixasPeso = padrao.faixasPeso;
+    c.ml.versaoTabelaEnvio = VERSAO_TABELA_ENVIO_ML;
+  }
   const numeros = (xs: unknown[]) => xs.every((x) => typeof x === 'number' && Number.isFinite(x));
   const okCategorias = c.ml.categorias.every(
     (k) => ehObjeto(k) && typeof k.id === 'string' && typeof k.nome === 'string' && numeros([k.classicoPct]),
   );
   const okPesos = c.ml.faixasPeso.every(
-    (p) => ehObjeto(p) && typeof p.id === 'string' && Array.isArray(p.custos) && numeros(p.custos),
+    (p) =>
+      ehObjeto(p) &&
+      typeof p.id === 'string' &&
+      ehObjeto(p.custos) &&
+      (['verde', 'amarela', 'vermelha'] as const).every((r) => Array.isArray(p.custos[r]) && numeros(p.custos[r])),
   );
   const okShopee = c.shopee.faixas.every((f) => ehObjeto(f) && numeros([f.min, f.comissaoPct, f.taxaFixa]));
   const okFlex = c.ml.tarifaFixaFlex.every((t) => ehObjeto(t) && numeros([t.min, t.valor]));
   if (!okCategorias || !okPesos || !okShopee || !okFlex || !numeros(c.ml.faixasPrecoEnvio)) {
     throw new ErroConfig('Configuração com valores inválidos');
-  }
-  // Tabela de envio salva de uma versão anterior (ex.: as estimativas da 1ª versão): troca pela oficial.
-  if (!ehObjeto(json.ml) || json.ml.versaoTabelaEnvio !== VERSAO_TABELA_ENVIO_ML) {
-    const padrao = criarConfigPadrao().ml;
-    c.ml.faixasPrecoEnvio = padrao.faixasPrecoEnvio;
-    c.ml.faixasPeso = padrao.faixasPeso;
-    c.ml.versaoTabelaEnvio = VERSAO_TABELA_ENVIO_ML;
   }
   if (c.ml.categorias.length === 0) c.ml.categorias = criarConfigPadrao().ml.categorias;
   if (c.ml.faixasPeso.length === 0) c.ml.faixasPeso = criarConfigPadrao().ml.faixasPeso;
