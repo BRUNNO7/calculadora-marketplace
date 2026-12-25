@@ -23,6 +23,29 @@ describe('lerConfig', () => {
   });
 });
 
+describe('tabela de envio', () => {
+  it('configuração salva antes da tabela oficial recebe a tabela nova', () => {
+    const antiga = JSON.parse(JSON.stringify(criarConfigPadrao()));
+    delete antiga.ml.versaoTabelaEnvio;
+    antiga.ml.faixasPeso = [{ id: '6-8', rotulo: '6 a 8 kg', custos: [1, 2, 3, 4, 5, 6, 7, 8], estimativa: true }];
+    antiga.padroes.impostoPct = 9;
+    const c = lerConfig(antiga);
+    expect(c.ml.faixasPeso).toHaveLength(30);
+    expect(c.ml.faixasPeso.every((p) => !p.estimativa)).toBe(true);
+    expect(c.padroes.impostoPct).toBe(9); // o resto das edições fica
+  });
+  it('mantém edições feitas sobre a tabela oficial', () => {
+    const c0 = criarConfigPadrao();
+    c0.ml.faixasPeso[0].custos[0] = 4.99;
+    expect(lerConfig(JSON.parse(JSON.stringify(c0))).ml.faixasPeso[0].custos[0]).toBe(4.99);
+  });
+  it('confere linhas da tabela oficial', () => {
+    const pesos = criarConfigPadrao().ml.faixasPeso;
+    expect(pesos.find((p) => p.id === '4-5')?.custos).toEqual([6.55, 8.85, 10.25, 19.75, 22.85, 26.05, 29.25, 32.45]);
+    expect(pesos.find((p) => p.id === 'mais-150')?.custos[7]).toBe(262.85);
+  });
+});
+
 describe('diasDesdeConferencia', () => {
   it('conta dias corridos', () => {
     const c = criarConfigPadrao();

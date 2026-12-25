@@ -248,10 +248,13 @@ export function Tarifas({ config, aoMudar }: { config: Config; aoMudar: (c: Conf
 
         {config.ml.modalidade === 'mercado-envios' ? (
           <>
-            <h3>Custo de envio por peso e preço, reputação verde</h3>
+            <h3>Custo de envio por peso e preço: MercadoLíder, reputação verde ou sem reputação</h3>
             <p className="texto-sec">
-              Coleta, Agência e Full. Só a linha até 0,3 kg foi confirmada em várias fontes; as marcadas como
-              estimativa precisam ser conferidas com a tabela do seu painel
+              Produtos novos por Full, Coleta e Agência. Tabela oficial do Mercado Livre, conferida em 25/12/2026
+              em{' '}
+              <a className="link" href="https://www.mercadolivre.com.br/ajuda/40538" target="_blank" rel="noreferrer">
+                mercadolivre.com.br/ajuda/40538
+              </a>
             </p>
             <div className="tabela-rolagem">
               <table className="tabela tabela--densa">

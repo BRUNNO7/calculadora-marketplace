@@ -1,4 +1,4 @@
-import { criarConfigPadrao } from './config-padrao';
+import { VERSAO_TABELA_ENVIO_ML, criarConfigPadrao } from './config-padrao';
 import type { Config } from './types';
 
 const CHAVE = 'calculadora-marketplace:config';
@@ -40,6 +40,13 @@ export function lerConfig(json: unknown): Config {
   const okFlex = c.ml.tarifaFixaFlex.every((t) => ehObjeto(t) && numeros([t.min, t.valor]));
   if (!okCategorias || !okPesos || !okShopee || !okFlex || !numeros(c.ml.faixasPrecoEnvio)) {
     throw new ErroConfig('Configuração com valores inválidos');
+  }
+  // Tabela de envio salva de uma versão anterior (ex.: as estimativas da 1ª versão): troca pela oficial.
+  if (!ehObjeto(json.ml) || json.ml.versaoTabelaEnvio !== VERSAO_TABELA_ENVIO_ML) {
+    const padrao = criarConfigPadrao().ml;
+    c.ml.faixasPrecoEnvio = padrao.faixasPrecoEnvio;
+    c.ml.faixasPeso = padrao.faixasPeso;
+    c.ml.versaoTabelaEnvio = VERSAO_TABELA_ENVIO_ML;
   }
   if (c.ml.categorias.length === 0) c.ml.categorias = criarConfigPadrao().ml.categorias;
   if (c.ml.faixasPeso.length === 0) c.ml.faixasPeso = criarConfigPadrao().ml.faixasPeso;

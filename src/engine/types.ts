@@ -35,6 +35,8 @@ export interface ConfigML {
   multiplicadorReputacao: Record<Reputacao, number>;
   /** Limites inferiores das faixas de preço da tabela de envio (Mercado Envios). */
   faixasPrecoEnvio: number[];
+  /** Identifica a tabela de envio embutida de onde `faixasPeso` veio. */
+  versaoTabelaEnvio: string;
   faixasPeso: FaixaPesoML[];
   /** Na primeira faixa de preço, o envio fica limitado a este % do preço. */
   limiteEnvioPrimeiraFaixaPct: number;

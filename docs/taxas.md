@@ -1,5 +1,56 @@
 # Tarifas para vendedores: Mercado Livre (MLB) e Shopee Brasil
 
+## Atualização de 25/12/2026: tabela oficial de envio do ML
+
+Fonte: https://www.mercadolivre.com.br/ajuda/40538, página "Custos dos Envios no Mercado Livre para MercadoLíder, reputação verde ou sem reputação". Vale para produtos novos enviados por Full, Coleta e Agências, em todas as regiões. **[CONFIRMADO, oficial]**
+
+- O custo se aplica a todas as vendas, mesmo quando o comprador paga o envio. É descontado no Mercado Pago.
+- De R$ 19 a R$ 78,99 o ML oferece frete grátis padrão; a partir de R$ 79 o vendedor oferece frete grátis rápido.
+- A reputação verde dá até 50% de desconto, que já está incluído na tabela.
+- Produtos abaixo de R$ 19 pagam no máximo metade do preço no envio.
+- Em kits, o custo é cobrado uma vez por kit.
+- Algumas categorias têm custos diferentes (Full Super, Livros, categorias especiais, alimentos de animais, usados ou anúncio gratuito, atacado).
+
+| Peso | R$ 0 a R$ 18,99* | R$ 19 a R$ 48,99 | R$ 49 a R$ 78,99 | R$ 79 a R$ 99,99 | R$ 100 a R$ 119,99 | R$ 120 a R$ 149,99 | R$ 150 a R$ 199,99 | A partir de R$ 200 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Até 0,3 kg | R$ 5,65 | R$ 6,85 | R$ 8,15 | R$ 12,95 | R$ 14,95 | R$ 16,95 | R$ 19,05 | R$ 21,65 |
+| De 0,3 a 0,5 kg | R$ 5,95 | R$ 6,95 | R$ 8,25 | R$ 13,85 | R$ 16,15 | R$ 18,15 | R$ 20,45 | R$ 23,25 |
+| De 0,5 a 1 kg | R$ 6,05 | R$ 7,15 | R$ 8,45 | R$ 14,45 | R$ 16,85 | R$ 19,05 | R$ 21,35 | R$ 24,45 |
+| De 1 a 1,5 kg | R$ 6,15 | R$ 7,35 | R$ 8,65 | R$ 14,75 | R$ 17,15 | R$ 19,45 | R$ 21,75 | R$ 25,45 |
+| De 1,5 a 2 kg | R$ 6,25 | R$ 7,45 | R$ 8,75 | R$ 15,05 | R$ 17,65 | R$ 19,85 | R$ 22,25 | R$ 25,55 |
+| De 2 a 3 kg | R$ 6,35 | R$ 8,65 | R$ 9,15 | R$ 16,45 | R$ 19,15 | R$ 21,65 | R$ 24,35 | R$ 27,05 |
+| De 3 a 4 kg | R$ 6,45 | R$ 8,75 | R$ 9,75 | R$ 17,85 | R$ 20,75 | R$ 23,35 | R$ 26,35 | R$ 29,25 |
+| De 4 a 5 kg | R$ 6,55 | R$ 8,85 | R$ 10,25 | R$ 19,75 | R$ 22,85 | R$ 26,05 | R$ 29,25 | R$ 32,45 |
+| De 5 a 6 kg | R$ 6,65 | R$ 8,95 | R$ 10,35 | R$ 25,95 | R$ 29,15 | R$ 33,35 | R$ 36,45 | R$ 40,85 |
+| De 6 a 7 kg | R$ 6,75 | R$ 9,05 | R$ 10,45 | R$ 27,55 | R$ 31,65 | R$ 36,75 | R$ 40,85 | R$ 45,25 |
+| De 7 a 8 kg | R$ 6,85 | R$ 9,25 | R$ 10,55 | R$ 29,45 | R$ 34,35 | R$ 39,25 | R$ 44,15 | R$ 49,35 |
+| De 8 a 9 kg | R$ 6,95 | R$ 9,35 | R$ 10,65 | R$ 30,25 | R$ 35,25 | R$ 40,35 | R$ 45,35 | R$ 50,75 |
+| De 9 a 10 kg | R$ 7,05 | R$ 9,45 | R$ 10,85 | R$ 38,25 | R$ 45,05 | R$ 51,95 | R$ 58,75 | R$ 65,85 |
+| De 10 a 11 kg | R$ 7,05 | R$ 9,65 | R$ 11,05 | R$ 41,65 | R$ 48,55 | R$ 55,45 | R$ 62,35 | R$ 69,35 |
+| De 11 a 13 kg | R$ 7,15 | R$ 10,05 | R$ 11,45 | R$ 42,55 | R$ 49,75 | R$ 56,85 | R$ 63,85 | R$ 70,95 |
+| De 13 a 15 kg | R$ 7,25 | R$ 10,25 | R$ 11,65 | R$ 45,55 | R$ 52,95 | R$ 60,55 | R$ 68,15 | R$ 75,65 |
+| De 15 a 17 kg | R$ 7,35 | R$ 10,45 | R$ 11,85 | R$ 48,95 | R$ 56,55 | R$ 64,05 | R$ 71,35 | R$ 79,35 |
+| De 17 a 20 kg | R$ 7,45 | R$ 10,65 | R$ 12,05 | R$ 55,15 | R$ 64,35 | R$ 73,55 | R$ 82,75 | R$ 91,95 |
+| De 20 a 25 kg | R$ 7,65 | R$ 11,05 | R$ 12,25 | R$ 64,55 | R$ 75,75 | R$ 85,45 | R$ 96,25 | R$ 106,85 |
+| De 25 a 30 kg | R$ 7,75 | R$ 11,25 | R$ 12,45 | R$ 66,45 | R$ 76,05 | R$ 86,25 | R$ 97,15 | R$ 107,85 |
+| De 30 a 40 kg | R$ 7,85 | R$ 11,45 | R$ 12,65 | R$ 68,35 | R$ 79,65 | R$ 89,75 | R$ 100,05 | R$ 107,95 |
+| De 40 a 50 kg | R$ 7,95 | R$ 11,65 | R$ 12,85 | R$ 70,95 | R$ 81,85 | R$ 92,85 | R$ 103,45 | R$ 111,65 |
+| De 50 a 60 kg | R$ 8,05 | R$ 11,85 | R$ 13,05 | R$ 75,55 | R$ 87,25 | R$ 99,05 | R$ 110,25 | R$ 119,05 |
+| De 60 a 70 kg | R$ 8,15 | R$ 12,05 | R$ 13,25 | R$ 80,95 | R$ 93,75 | R$ 105,95 | R$ 118,05 | R$ 127,45 |
+| De 70 a 80 kg | R$ 8,25 | R$ 12,25 | R$ 13,45 | R$ 84,65 | R$ 97,95 | R$ 110,75 | R$ 123,35 | R$ 133,15 |
+| De 80 a 90 kg | R$ 8,35 | R$ 12,45 | R$ 13,65 | R$ 94,05 | R$ 108,35 | R$ 122,95 | R$ 136,95 | R$ 147,85 |
+| De 90 a 100 kg | R$ 8,45 | R$ 12,65 | R$ 13,85 | R$ 107,45 | R$ 124,85 | R$ 140,45 | R$ 156,45 | R$ 168,85 |
+| De 100 a 125 kg | R$ 8,55 | R$ 12,85 | R$ 14,05 | R$ 120,15 | R$ 138,95 | R$ 156,95 | R$ 174,85 | R$ 188,85 |
+| De 125 a 150 kg | R$ 8,65 | R$ 12,85 | R$ 14,25 | R$ 127,45 | R$ 147,05 | R$ 166,55 | R$ 185,55 | R$ 200,35 |
+| Mais de 150 kg | R$ 8,75 | R$ 12,85 | R$ 14,45 | R$ 167,05 | R$ 193,35 | R$ 218,45 | R$ 243,45 | R$ 262,85 |
+
+Oferecer frete grátis rápido abaixo de R$ 79 é opcional. Quem oferece paga, de R$ 0 a R$ 78,99, o valor da coluna "R$ 79 a R$ 99,99" acima.
+
+Esta tabela substitui as estimativas por peso da seção 1.3 abaixo. O restante deste arquivo é a pesquisa original de 15/12/2026.
+
+---
+
+
 Situação em 15/12/2026, com o que já foi anunciado para 2027.
 
 ## Limitações desta pesquisa
