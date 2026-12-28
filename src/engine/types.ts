@@ -91,6 +91,11 @@ export interface Entrada {
    * Flex: custo da sua entrega própria (vale nos dois modos).
    */
   freteManual?: number;
+  /**
+   * Mercado Envios: oferecer frete grátis rápido também abaixo de R$ 79 (opcional no ML).
+   * Abaixo de R$ 79 o envio passa a custar o da faixa de R$ 79, sem o limite de metade do preço.
+   */
+  freteGratisRapido?: boolean;
 }
 
 export interface LinhaCusto {

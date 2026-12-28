@@ -49,11 +49,26 @@ function comissaoMlPct(canal: CanalId, entrada: Entrada, config: Config): number
   return canal === 'ml-premium' ? premiumDe(classico, config) : classico;
 }
 
-/** Custo de envio do ML (Mercado Envios) pela tabela, já com reputação e limite da primeira faixa. */
+/** A partir deste preço o vendedor sempre oferece frete grátis rápido no ML. */
+export const PRECO_FRETE_RAPIDO_ML = 79;
+
+/** Frete grátis rápido abaixo de R$ 79 vale para este preço? */
+function usaFreteRapido(preco: number, entrada: Entrada, config: Config): number | undefined {
+  if (!entrada.freteGratisRapido || preco >= PRECO_FRETE_RAPIDO_ML) return undefined;
+  const i = config.ml.faixasPrecoEnvio.findIndex((m) => m >= PRECO_FRETE_RAPIDO_ML);
+  return i >= 0 ? i : undefined;
+}
+
+/**
+ * Custo de envio do ML (Mercado Envios) pela tabela, já com reputação e limite da primeira faixa.
+ * Com frete grátis rápido abaixo de R$ 79, cobra a faixa de R$ 79 e não aplica o limite.
+ */
 export function envioTabelaML(preco: number, entrada: Entrada, config: Config): number {
   const { ml } = config;
   const peso = ml.faixasPeso.find((p) => p.id === entrada.faixaPesoId) ?? ml.faixasPeso[0];
   if (!peso) return 0;
+  const rapido = usaFreteRapido(preco, entrada, config);
+  if (rapido !== undefined) return peso.custos[ml.reputacao]?.[rapido] ?? 0;
   const i = indiceFaixa(ml.faixasPrecoEnvio, preco);
   const base = peso.custos[ml.reputacao]?.[i] ?? 0;
   if (i === 0) return Math.min(base, (preco * ml.limiteEnvioPrimeiraFaixaPct) / 100);
@@ -114,7 +129,7 @@ export function calcular(
         chave: 'envio',
         rotulo: 'Envio',
         valor: manual ? (entrada.freteManual as number) : envioTabelaML(p, entrada, config),
-        detalhe: manual ? 'manual' : 'tabela',
+        detalhe: manual ? 'manual' : usaFreteRapido(p, entrada, config) !== undefined ? 'rápido' : 'tabela',
       });
     }
     adsPct = entrada.adsMlPct;
@@ -171,7 +186,7 @@ function pontosDeQuebra(canal: CanalId, entrada: Entrada, config: Config): numbe
     ml.faixasPrecoEnvio.forEach((m) => pts.add(m));
     // limite de % do preço na primeira faixa cria uma quebra em custo / pct
     const peso = ml.faixasPeso.find((p) => p.id === entrada.faixaPesoId) ?? ml.faixasPeso[0];
-    if (peso && ml.limiteEnvioPrimeiraFaixaPct > 0) {
+    if (peso && ml.limiteEnvioPrimeiraFaixaPct > 0 && !entrada.freteGratisRapido) {
       const base = peso.custos[ml.reputacao]?.[0] ?? 0;
       pts.add((base * 100) / ml.limiteEnvioPrimeiraFaixaPct);
     }

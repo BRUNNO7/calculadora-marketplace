@@ -86,6 +86,29 @@ describe('Mercado Livre, Mercado Envios', () => {
   });
 });
 
+describe('Mercado Livre, frete grátis rápido abaixo de R$ 79', () => {
+  const rapido = entrada({ freteGratisRapido: true });
+  it('abaixo de R$ 79 cobra a faixa de R$ 79', () => {
+    expect(envioTabelaML(50, rapido, cfg())).toBe(12.95);
+    expect(envioTabelaML(25, rapido, cfg((c) => (c.ml.reputacao = 'amarela')))).toBe(15.54);
+  });
+  it('não aplica o limite de metade do preço abaixo de R$ 19', () => {
+    expect(envioTabelaML(15, rapido, cfg())).toBe(12.95);
+    expect(envioTabelaML(15, entrada(), cfg())).toBe(5.65);
+  });
+  it('de R$ 79 para cima não muda nada', () => {
+    expect(envioTabelaML(100, rapido, cfg())).toBe(envioTabelaML(100, entrada(), cfg()));
+  });
+  it('marca o envio no cupom e entra no cálculo reverso', () => {
+    const r = calcular('ml-classico', 50, rapido, cfg());
+    expect(r.custos.find((l) => l.chave === 'envio')?.detalhe).toBe('rápido');
+    const rev = calcularReverso('ml-classico', rapido, cfg(), { tipo: 'lucro', valor: 0 });
+    expect(rev.atingivel).toBe(true);
+    // ponto de lucro zero: custo 30 + envio 12,95 fixo, comissão 12% sobre o preço
+    expect(rev.precoMinimo).toBeCloseTo(48.81, 2);
+  });
+});
+
 describe('Mercado Livre, Flex', () => {
   const flex = () => cfg((c) => (c.ml.modalidade = 'flex'));
   it('cobra tarifa fixa abaixo de R$79 e nada acima', () => {

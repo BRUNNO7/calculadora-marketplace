@@ -245,6 +245,23 @@ export function Calculadora({ config, irParaTarifas }: { config: Config; irParaT
                   aoMudar={muda('freteManual')}
                   dica="Vale só no cálculo por preço"
                 />
+                <div className="campo">
+                  <span className="campo__rotulo">Frete grátis abaixo de R$ 79</span>
+                  <Segmentos
+                    rotulo="Frete grátis abaixo de R$ 79"
+                    valor={e.freteGratisRapido ? 'rapido' : 'padrao'}
+                    aoMudar={(v) => setEntrada((x) => ({ ...x, freteGratisRapido: v === 'rapido' }))}
+                    opcoes={[
+                      { valor: 'padrao', rotulo: 'Padrão' },
+                      { valor: 'rapido', rotulo: 'Rápido' },
+                    ]}
+                  />
+                  <div className="campo__dica">
+                    {e.freteGratisRapido
+                      ? 'Você oferece o rápido e paga o envio da faixa de R$ 79'
+                      : 'O ML oferece o padrão de R$ 19 a R$ 78,99'}
+                  </div>
+                </div>
               </>
             )}
           </div>
